@@ -60,8 +60,6 @@ a2.tmpdir=<PATH-TO-STORE-TEMPORARY-TRANSACTION-INFORMATION>
 #!/bin/sh
 KAFKA_HOME=<PATH-TO-TOP-KAFKA-DIRECTORY>
 ORACDC_HOME=<PATH-TO-ORACDC-TOP-DIR>
-CLASSPATH=$ORACDC_HOME/oracdc-kafka-XXXX-standalone.jar:${CLASSPATH}
-export CLASSPATH
 $KAFKA_HOME/bin/connect-standalone.sh $KAFKA_HOME/config/connect-standalone.properties $KAFKA_HOME/config/oracdc-test01.properties
 ```
 7) Run script created at previous step
