@@ -1,13 +1,13 @@
 
 Instructions below are with assumptions that you are running [multitenant container database (CDB)](https://docs.oracle.com/en/database/oracle/oracle-database/19/multi/introduction-to-the-multitenant-architecture.html#GUID-267F7D12-D33F-4AC9-AA45-E9CD671B6F22) ([The non-CDB architecture was deprecated in Oracle Database 12c. It can be desupported and unavailable in a release after Oracle Database 19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/upgrd/behavior-changes-deprecated-desupport-oracle-database.html#GUID-3BAFD95E-4D00-4F0F-BC80-6064F497F878)).
-1) Create role and non-privileged user for accessing data:
+1) Create non-privileged user for accessing data and grant required privileges:
 ```
-create role C##REPLICATOR;
-grant CREATE SESSION, SELECT ANY TRANSACTION, SELECT ANY DICTIONARY, EXECUTE_CATALOG_ROLE, LOGMINING to C##REPLICATOR;
 create user C##ORACDC identified by ORACDC default tablespace SYSAUX temporary tablespace TEMP quota unlimited on SYSAUX;
 alter user C##ORACDC SET CONTAINER_DATA=ALL CONTAINER=CURRENT;
-grant C##REPLICATOR to C##ORACDC;
+grant CREATE SESSION, SELECT ANY TRANSACTION, SELECT ANY DICTIONARY, EXECUTE_CATALOG_ROLE, LOGMINING to C##ORACDC CONTAINER=ALL;
 ```
+_N.B._ Grant privileges as shown above - directly for user!
+ 
 2) Optional step - create [Oracle wallet to store credentials](https://docs.oracle.com/en/database/oracle/oracle-database/19/dbseg/configuring-authentication.html#GUID-3EA07020-A9F3-4FF9-9518-E1AEA3BDDBBE) for user C##ORACDC
 ```
 mkstore -wrl $A2_CDC_HOME/wallets/ -create
