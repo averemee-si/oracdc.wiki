@@ -5,8 +5,8 @@ Instructions below are with assumptions that you are running [multitenant contai
 create role C##REPLICATOR;
 grant CREATE SESSION, SELECT ANY TRANSACTION, SELECT ANY DICTIONARY, EXECUTE_CATALOG_ROLE, LOGMINING to C##REPLICATOR;
 create user C##ORACDC identified by ORACDC default tablespace SYSAUX temporary tablespace TEMP quota unlimited on SYSAUX;
-grant C##REPLICATOR to C##ORACDC;
 alter user C##ORACDC SET CONTAINER_DATA=ALL CONTAINER=CURRENT;
+grant C##REPLICATOR to C##ORACDC;
 ```
 2) Optional step - create [Oracle wallet to store credentials](https://docs.oracle.com/en/database/oracle/oracle-database/19/dbseg/configuring-authentication.html#GUID-3EA07020-A9F3-4FF9-9518-E1AEA3BDDBBE) for user C##ORACDC
 ```
