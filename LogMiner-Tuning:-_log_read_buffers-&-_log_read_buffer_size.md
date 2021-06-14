@@ -73,3 +73,6 @@ Testing was performed using already prepared set of archived redo logs with tota
 |  _128_|30.931|30.611|30.611|30.829|31.670|30.943|
 |  _256_|29.599|29.599|29.599|29.680|29.580|29.580|
 
+### Conclusion
+* No significant improvement or degradation of redo read performance with various settings of **_log_read_buffers** & **_log_read_buffer_size** parameters
+* It seems to us that the best way to tune LogMiner performance is in overall IO tuning of hardware that attempts to improve performance using hidden parameters
