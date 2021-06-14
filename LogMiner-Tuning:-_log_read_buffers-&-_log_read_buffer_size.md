@@ -59,9 +59,15 @@ sga_target = 2G
 
 ### Redo read
 Testing was performed using already prepared set of archived redo logs with total size of 10 GiB.
+* Horizontally in bold - value of **_log_read_buffer_size**
+* Vertically in italic- value of **_log_read_buffers**
+* Cell contains redo read rate in MiB/s from [oracdc](https://github.com/averemee-si/oracdc/) JMX metrics 
 
-|   |   |   |   |   |
-|---|---|---|---|---|
-|   |   |   |   |   |
-|   |   |   |   |   |
-|   |   |   |   |   |
+|   |  **8**| 16| 32| 64|128|256|
+|---|---|---|---|---|---|---|
+|    _8_|31.745|31.981|31.863|31.707|31.821|31.935|
+|   _16_|   |   |   |   |   |   |
+|   _32_|   |   |   |   |   |   |
+|   _64_|   |   |   |   |   |   |
+|  _128_|   |   |   |   |   |   |
+|  _256_|   |   |   |   |   |   |
