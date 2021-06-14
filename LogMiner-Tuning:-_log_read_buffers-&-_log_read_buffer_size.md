@@ -55,3 +55,13 @@ sys	0m0.150s
 
 ### Oracle Database
 19c EE, with datafiles, redo logs, and archive log files on [instance store](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html)
+sga_target = 2G
+
+### Redo read
+Testing was performed using already prepared set of archived redo logs with total size of 10 GiB.
+
+|   |   |   |   |   |
+|---|---|---|---|---|
+|   |   |   |   |   |
+|   |   |   |   |   |
+|   |   |   |   |   |
