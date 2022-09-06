@@ -10,8 +10,21 @@ select VERSION, INSTANCE_NUMBER, INSTANCE_NAME, HOST_NAME, THREAD#,
        (select nvl(CPU_CORE_COUNT_CURRENT, CPU_COUNT_CURRENT) from V$LICENSE) CPU_CORE_COUNT_CURRENT
 from   V$INSTANCE;
 ```
-Then only archived redo which belongs to this thread is processed. In this case for our 4-node RAC we need to create 4 connectors with a2.jdbc.url pointing to specific instance, and unique value for a2.topic.prefix for any connector
+Then only archived redo which belongs to this thread is processed. In this case for our 4-node RAC we need to create 4 connectors with `a2.jdbc.url` pointing to specific instance, and unique value for `a2.topic.prefix` for each connector. Below is example configuration for connector for `INST1`
+```
+{
+    "name": "rac_ORCL_INST1",
+    "config": {
+        "connector.class" : "solutions.a2.cdc.oracle.OraCdcLogMinerConnector",
+        "a2.jdbc.url" : "jdbc:oracle:thin:@//RAC-SCAN:1521/ORCL/INST1",
+        "a2.jdbc.username" : "C##ORACDC",
+        "a2.jdbc.password" : "c##oracdc",
+        "a2.include" : "SCOTT.DEPT,SCOTT.EMP",
+        "a2.topic.prefix" : "INST1"
+    }
+}
 
+```
 
 ## 2. Manual configuration with producing data same topic but different topic partition
 
