@@ -1,7 +1,7 @@
 - This is problem?
 - No.
 
-Let's imagine we have an [Oracle RAC](https://www.oracle.com/database/real-application-clusters/) database with service name `ORCL` with 4 instances: `INST1`, `INST2`, `INST3`, and `INST4` and see how to run CDC in Oracle RAC environment. This is possible in three ways.
+Let's imagine you have an [Oracle RAC](https://www.oracle.com/database/real-application-clusters/) database with service name `ORCL` with 4 instances: `INST1`, `INST2`, `INST3`, and `INST4` and see how to run CDC in Oracle RAC environment. This is possible in three ways.
 
 ## 1. Manual configuration with producing data to different Kafka topics
 Starting from **oracdc** [version 1.1.0](https://github.com/averemee-si/oracdc/releases/v1.1.0), after connecting to an Oracle Database instance, **oracdc** executes a query against [V$INSTANCE](https://docs.oracle.com/en/database/oracle/oracle-database/21/refrn/V-INSTANCE.html) dynamic performance views and reads value of this instance redo thread from `THREAD#` column
@@ -10,7 +10,7 @@ select VERSION, INSTANCE_NUMBER, INSTANCE_NAME, HOST_NAME, THREAD#,
        (select nvl(CPU_CORE_COUNT_CURRENT, CPU_COUNT_CURRENT) from V$LICENSE) CPU_CORE_COUNT_CURRENT
 from   V$INSTANCE;
 ```
-Then only archived redo which belongs to this thread is processed. In this case for our 4-node RAC we need to create 4 connectors with `a2.jdbc.url` pointing to specific instance (for more information about Oracle JDBC URL please visit [Oracle® Database JDBC Java API Reference, Release 21c](https://docs.oracle.com/en/database/oracle/oracle-database/21/jajdb/)), and unique value for `a2.topic.prefix` for each connector. Below is example configuration for connector for `INST1`
+Then only archived redo which belongs to this thread is processed. In this case for our 4-node RAC you need to create 4 connectors with `a2.jdbc.url` pointing to specific instance (for more information about Oracle JDBC URL please visit [Oracle® Database JDBC Java API Reference, Release 21c](https://docs.oracle.com/en/database/oracle/oracle-database/21/jajdb/)), and unique value for `a2.topic.prefix` for each connector. Below is example configuration for connector for `INST1`
 ```
 {
     "name": "oracdc_ORCL_INST1",
@@ -32,7 +32,19 @@ Easy as 1-2-3
 1. Multiple topics for Kafka Connect Sink Connectors/Apache Kafka Consumers
 2. One redo thread = one connector instance = one topic per table
 
-## 2. Manual configuration with producing data same topic but different topic partition
-
+## 2. Manual configuration with producing data to same topic but different topic partition
+In **oracdc** [version 1.2.0](https://github.com/averemee-si/oracdc/releases/v1.2.0) a new parameter has been added `a2.topic.partition` which defines a partition in Apache Kafka topic for writing messages by **oracdc** with default value 0. Before using this method please ensure that Apache Kafka parameter `num.partitions` is set to appropriate value if you using topic auto creation in Kafka Connect (i.e. Kafka Connect parameter `topic.creation.enable` is set to true). Or pre-create required topics using `kafka-topics` CLI with required number of partitions. As for use case 1 above you need to specify `a2.jdbc.url` pointing to specific instance. Below is example configuration for connector for `INST1`
+```
+{
+    "name": "oracdc_ORCL_INST1",
+    "config": {
+        "connector.class" : "solutions.a2.cdc.oracle.OraCdcLogMinerConnector",
+        "a2.jdbc.url" : "jdbc:oracle:thin:@//RAC-SCAN:1521/ORCL/INST1",
+        "a2.jdbc.username" : "C##ORACDC",
+        "a2.jdbc.password" : "c##oracdc",
+        "a2.include" : "SCOTT.DEPT,SCOTT.EMP",
+        "a2.topic.partition" : "0"
+    }
+}
 
 ## 3. Automatic configuration with producing data same topic but different topic partition
