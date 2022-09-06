@@ -33,7 +33,7 @@ Easy as 1-2-3
 2. One redo thread = one connector instance = one topic per table
 
 ## 2. Manual configuration with producing data to same topic but different topic partition
-In **oracdc** [version 1.2.0](https://github.com/averemee-si/oracdc/releases/v1.2.0) a new parameter has been added `a2.topic.partition` which defines a partition in Apache Kafka topic for writing messages by **oracdc** with default value 0. Before using this method please ensure that Apache Kafka parameter `num.partitions` is set to appropriate value if you using topic auto creation in Kafka Connect (i.e. Kafka Connect parameter `topic.creation.enable` is set to true). Or pre-create required topics using `kafka-topics` CLI with required number of partitions. As for use case 1 above you need to specify `a2.jdbc.url` pointing to specific instance. Below is example configuration for connector for `INST1`
+In **oracdc** [version 1.2.0](https://github.com/averemee-si/oracdc/releases/v1.2.0) a new parameter has been added `a2.topic.partition` which defines a partition in Apache Kafka topic for writing messages by **oracdc** with default value 0. Before using this method please ensure that Apache Kafka parameter `num.partitions` is set to appropriate value if you using topic auto creation in Kafka Connect (i.e. Kafka Connect parameter `topic.creation.enable` is set to true). Or pre-create required topics using `kafka-topics` CLI with required number of partitions. as with the previous use case 1 above, you need to provide `a2.jdbc.url` pointing to a specific instance. Below is example configuration for connector for `INST1`
 ```
 {
     "name": "oracdc_ORCL_INST1",
