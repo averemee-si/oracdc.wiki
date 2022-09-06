@@ -47,6 +47,7 @@ In **oracdc** [version 1.2.0](https://github.com/averemee-si/oracdc/releases/v1.
         "a2.topic.partition" : "0"
     }
 }
+```
 
 ### Pros
 1. One topic per table with multiple partitions
@@ -76,6 +77,7 @@ and if this query return rows **oracdc** starts multiple Kafka Connect tasks (on
     }
 }
 ```
+
 ### Pros
 1. One topic per table with multiple partitions
 2. One connector instance with multiple tasks
