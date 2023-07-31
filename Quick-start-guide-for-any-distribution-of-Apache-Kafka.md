@@ -55,7 +55,7 @@ plugin.path=<PATH-TO-DIRECTORY-WITH-oracdc-XXXX-standalone.jar>
 
 ```
 name=oracdc-test01
-connector.class=eu.solutions.a2.cdc.oracle.OraCdcLogMinerConnector
+connector.class=solutions.a2.cdc.oracle.OraCdcLogMinerConnector
 tasks.max=1
 
 a2.jdbc.url=jdbc:oracle:thin:@//<ORACLE_HOST>:<ORACLE_PORT>/<ORACLE_SID>
@@ -67,7 +67,7 @@ a2.tmpdir=<PATH-TO-STORE-TEMPORARY-TRANSACTION-INFORMATION>
 6.2) With Oracle wallet configured at step 2)
 ```
 name=oracdc-test01
-connector.class=eu.solutions.a2.cdc.oracle.OraCdcLogMinerConnector
+connector.class=solutions.a2.cdc.oracle.OraCdcLogMinerConnector
 tasks.max=1
 
 a2.wallet.location=<PATH-TO-ORACLE_WALLET>
