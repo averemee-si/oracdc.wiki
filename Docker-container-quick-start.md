@@ -1,0 +1,1 @@
+For a quick start with the Docker container, please read [How to Set Up Oracle Database Tables Replication in Minutes](https://averemee.substack.com/p/how-to-set-up-oracle-database-tables)
